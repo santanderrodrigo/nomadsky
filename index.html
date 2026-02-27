@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOMAD SKY | Experiencias Astronómicas Inmersivas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Inter:wght@200;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #050508; color: #cbd5e1; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+        .text-gold { color: #c5a47e; }
+        .bg-gold { background-color: #c5a47e; }
+        .border-gold { border-color: #c5a47e; }
+        
+        /* Fluidez entre secciones */
+        .section-flow { position: relative; padding-top: 10vh; padding-bottom: 10vh; }
+        .bg-gradient-flow {
+            background: linear-gradient(to bottom, #050508 0%, #0a0a0f 50%, #050508 100%);
+        }
+        
+        .floating { animation: floating 6s ease-in-out infinite; }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Animaciones de scroll */
+        .reveal { 
+            opacity: 0; 
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+        .reveal.active { 
+            opacity: 1; 
+            transform: translateY(0);
+        }
+        
+        .reveal-left { 
+            opacity: 0; 
+            transform: translateX(-80px);
+            transition: all 1.2s ease-out;
+        }
+        .reveal-left.active { 
+            opacity: 1; 
+            transform: translateX(0);
+        }
+        
+        .reveal-right { 
+            opacity: 0; 
+            transform: translateX(80px);
+            transition: all 1.2s ease-out;
+        }
+        .reveal-right.active { 
+            opacity: 1; 
+            transform: translateX(0);
+        }
+        
+        .experience-number {
+            font-size: 12rem;
+            line-height: 1;
+            opacity: 0.05;
+            font-weight: 300;
+            position: absolute;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="selection:bg-gold selection:text-black">
+
+    <nav class="fixed w-full z-50 px-6 md:px-12 py-8 flex justify-between items-center transition-all duration-500">
+        <div class="text-xl tracking-[0.5em] font-extralight text-white uppercase">Nomad<span class="text-gold">/</span>Sky</div>
+        <div class="hidden md:flex space-x-12 text-[9px] uppercase tracking-[0.4em] font-medium opacity-70">
+            <a href="#legado" class="hover:text-gold transition">Nuestra Pasión</a>
+            <a href="#experiencias" class="hover:text-gold transition">Experiencias</a>
+            <a href="#contacto" class="text-gold border-b border-gold/0 hover:border-gold/100 pb-1 transition-all">Reserva tu Aventura</a>
+        </div>
+    </nav>
+
+    <header class="relative h-screen flex items-center justify-center">
+        <div class="absolute inset-0">
+            <img src="/images/44ba8c02650cbbd8bcbeb7184f82514424deab49.webp" 
+                 class="w-full h-full object-cover opacity-30 grayscale" alt="Cosmos">
+            <div class="absolute inset-0 bg-gradient-to-b from-[#050508]/20 via-transparent to-[#050508]"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-6">
+            <h1 class="text-7xl md:text-9xl font-light text-white mb-6 tracking-tighter floating">
+                Viajeros del <br><span class="italic text-gold">Cosmos Profundo</span>
+            </h1>
+            <p class="max-w-xl mx-auto text-sm md:text-base font-light text-slate-400 leading-relaxed uppercase tracking-[0.3em]">
+                Donde el silencio del universo encuentra tu mirada. Experiencias astronómicas inolvidables.
+            </p>
+        </div>
+    </header>
+
+    <section id="legado" class="section-flow max-w-7xl mx-auto px-10">
+        <div class="grid md:grid-cols-12 gap-10 items-center">
+            <div class="md:col-span-6 space-y-8">
+                <span class="text-gold uppercase tracking-[.6em] text-[10px] italic">Desde 2002</span>
+                <h2 class="text-5xl md:text-7xl text-white leading-none">Más de dos décadas <br>observando el universo</h2>
+                <p class="text-slate-400 text-lg font-light leading-relaxed">
+                     Somos apasionados por la astronomía y la divulgación científica, con más de 20 años de experiencia acercando el cielo a personas de todas las edades. A lo largo del tiempo hemos brindado charlas, organizado visitas guiadas y compartido miles de noches de observación bajo los cielos prístinos del sur bonaerense.
+                </p>
+                <p class="text-slate-500 font-light italic">
+                    Nos alejamos de la contaminación lumínica de la ciudad, equipados con telescopios de alta gama y binoculares astronómicos profesionales, para compartir contigo la magia de observar el Sol, la Luna, planetas distantes y los misterios del cielo profundo.
+                </p>
+            </div>
+            <div class="md:col-span-6 relative">
+                <div class="relative reveal-right">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="/images/wfs987fd89sdfsdf54sdf651sdf.jpeg"
+                             class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-1000 rounded-sm" alt="Telescopio">
+                    </div>
+                    <div class="absolute -bottom-8 -right-8 w-full h-full border border-gold/20 -z-10 hidden md:block"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experiencias" class="section-flow bg-gradient-flow border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-10">
+            <div class="mb-32 text-center reveal">
+                <h2 class="text-5xl md:text-6xl text-white italic">Experiencias que transforman tu visión del universo</h2>
+                <p class="text-gold uppercase tracking-[0.4em] text-[10px] mt-4">Desde la superficie solar hasta galaxias lejanas</p>
+            </div>
+
+            <!-- Experiencia 01 - Imagen Derecha -->
+            <div class="relative mb-40 reveal">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div class="relative z-10 reveal-left">
+                        <span class="experience-number text-gold">01</span>
+                        <span class="text-gold text-[10px] tracking-widest uppercase italic block mb-4">Observación Diurna</span>
+                        <h3 class="text-5xl md:text-6xl text-white mb-8 font-light">El Sol<br><span class="italic">Revelado</span></h3>
+                        <p class="text-slate-400 text-base md:text-lg font-light leading-relaxed mb-6">
+                            Imagina observar las llamaradas solares danzando en la cromosfera, las manchas oscuras como portales en la fotosfera. Con filtros especializados y telescopios solares, te revelamos los secretos de nuestra estrella más cercana.
+                        </p>
+                        <p class="text-slate-500 font-light italic text-sm">
+                            Una experiencia que transforma tu percepción del astro que cada día ilumina tu vida.
+                        </p>
+                    </div>
+                    <div class="relative reveal-right">
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="/images/880f9838c2d30ed88ca062bc61c7c5b5ae6e0ef9_thumb.webp" 
+                                 class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-1000" alt="Observación Solar">
+                        </div>
+                        <div class="absolute -bottom-8 -right-8 w-full h-full border border-gold/20 -z-10 hidden md:block"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experiencia 02 - Imagen Izquierda -->
+            <div class="relative mb-40 reveal">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div class="relative order-2 md:order-1 reveal-left">
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="/images/unnamed3.jpg" 
+                                 class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-1000" alt="Golden Hour">
+                        </div>
+                        <div class="absolute -bottom-8 -left-8 w-full h-full border border-gold/20 -z-10 hidden md:block"></div>
+                    </div>
+                    <div class="relative z-10 order-1 md:order-2 reveal-right">
+                        <span class="experience-number text-gold" style="right: 0;">02</span>
+                        <span class="text-gold text-[10px] tracking-widest uppercase italic block mb-4">Golden Hour</span>
+                        <h3 class="text-5xl md:text-6xl text-white mb-8 font-light">Sonic Sunset<br><span class="italic">Ritual</span></h3>
+                        <p class="text-slate-400 text-base md:text-lg font-light leading-relaxed mb-6">
+                            El ritual comienza cuando el sol tiñe el horizonte de oro. Mientras el día se despide y la primera estrella aún no aparece, sets de Techno Melódico envuelven el crepúsculo.
+                        </p>
+                        <p class="text-slate-500 font-light italic text-sm">
+                            Es el momento sagrado de preparación: calibramos telescopios, alineamos monturas y dejamos que la música conecte al grupo con la transición hacia la noche. Un preludio sensorial antes de que el cosmos se revele en toda su magnificencia.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experiencia 03 - Imagen Derecha -->
+            <div class="relative mb-40 reveal">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div class="relative z-10 reveal-left">
+                        <span class="experience-number text-gold">03</span>
+                        <span class="text-gold text-[10px] tracking-widest uppercase italic block mb-4">Expedición Nocturna</span>
+                        <h3 class="text-5xl md:text-6xl text-white mb-8 font-light">Viaje al Cielo<br><span class="italic">Profundo</span></h3>
+                        <p class="text-slate-400 text-base md:text-lg font-light leading-relaxed mb-6">
+                            Dejamos atrás las luces de la ciudad en grupo, buscando la oscuridad total donde el universo se revela en su máximo esplendor. Los cráteres lunares tan nítidos que parece que puedes tocarlos, los anillos de Saturno suspendidos en el espacio, las bandas de nubes de Júpiter.
+                        </p>
+                        <p class="text-slate-500 font-light italic text-sm">
+                            Nebulosas donde nacen nuevas estrellas, todo observado con nuestros telescopios de gran apertura y binoculares astronómicos. Una aventura que conecta a tu grupo con la inmensidad cósmica.
+                        </p>
+                    </div>
+                    <div class="relative reveal-right">
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="/images/0f7f68b44245ac52657697b1acd89b43688a1df1.webp" 
+                                 class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-1000" alt="Deep Sky">
+                        </div>
+                        <div class="absolute -bottom-8 -right-8 w-full h-full border border-gold/20 -z-10 hidden md:block"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experiencia 04 - Imagen Izquierda -->
+            <div class="relative reveal">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div class="relative order-2 md:order-1 reveal-left">
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="/images/unnamed2.jpg" 
+                                 class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-1000" alt="Eventos">
+                        </div>
+                        <div class="absolute -bottom-8 -left-8 w-full h-full border border-gold/20 -z-10 hidden md:block"></div>
+                    </div>
+                    <div class="relative z-10 order-1 md:order-2 reveal-right">
+                        <span class="experience-number text-gold" style="right: 0;">04</span>
+                        <span class="text-gold text-[10px] tracking-widest uppercase italic block mb-4">Eventos Especiales</span>
+                        <h3 class="text-5xl md:text-6xl text-white mb-8 font-light">Astronomía en<br><span class="italic">tu Evento</span></h3>
+                        <p class="text-slate-400 text-base md:text-lg font-light leading-relaxed mb-6">
+                            Transformamos tu celebración, reunión corporativa o evento privado en una experiencia astronómica memorable. Llevamos nuestros equipos profesionales donde nos necesites.
+                        </p>
+                        <p class="text-slate-500 font-light italic text-sm">
+                            Con punteros láser y guías expertos, narramos las historias del cosmos mientras tus invitados descubren planetas, constelaciones y objetos del espacio profundo. Una propuesta única que dejará a todos mirando el cielo de otra manera.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-40 px-6 relative">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_#c5a47e10_0%,_transparent_70%)]"></div>
+        
+        <div class="max-w-2xl mx-auto text-center relative z-10">
+            <h2 class="text-6xl text-white mb-16 font-light italic italic">Reservá tu experiencia cósmica</h2>
+            <form class="space-y-12 text-left">
+                <input type="text" placeholder="Tu nombre" class="w-full bg-transparent border-b border-white/10 py-4 focus:border-gold outline-none transition-all text-white placeholder:text-slate-700 text-lg font-light">
+                <input type="email" placeholder="WhatsApp" class="w-full bg-transparent border-b border-white/10 py-4 focus:border-gold outline-none transition-all text-white placeholder:text-slate-700 text-lg font-light">
+                <div class="pt-10">
+                    <button class="w-full border border-gold text-gold py-6 uppercase tracking-[0.5em] text-[10px] font-bold hover:bg-gold hover:text-black transition-all duration-700">
+                        Solicitar Información y Presupuesto
+                    </button>
+                </div>
+            </form>
+            <div class="mt-8 text-center">
+                <a href="https://wa.me/542921470886" target="_blank" rel="noopener noreferrer" class="inline-block border border-gold text-gold py-3 px-6 uppercase tracking-[0.5em] text-[10px] font-bold hover:bg-gold hover:text-black transition-all duration-700">
+                    Contactar por WhatsApp
+                </a>
+            </div>
+            <p class="mt-20 text-[10px] uppercase tracking-[0.6em] text-slate-600">Sur Bonaerense • Experiencias grupales y privadas</p>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center opacity-30">
+        <p class="text-[9px] uppercase tracking-[0.5em]">Nomad Sky © 2026 • Crafted for the infinite</p>
+    </footer>
+
+    <script>
+        // Intersection Observer para animaciones de scroll
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // Observar todos los elementos con clases reveal
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
