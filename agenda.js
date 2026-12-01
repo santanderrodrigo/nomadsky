@@ -5,7 +5,7 @@
 // Mientras estén vacíos, la web muestra datos de ejemplo.
 const CONFIG = {
     fechasCsv: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSETjSYQRuyIBKVELD93Am5pzvZEDKo8yaFTbZQbP0lKyOul4au9fLFjVYweztiLcbWSLVTCQ6ok1Ow/pub?gid=741589064&single=true&output=csv',
-    tarifasCsv: 'csv',
+    tarifasCsv: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSETjSYQRuyIBKVELD93Am5pzvZEDKo8yaFTbZQbP0lKyOul4au9fLFjVYweztiLcbWSLVTCQ6ok1Ow/pub?gid=371565043&single=true&output=csv',
     whatsapp: '5492921470886'
 };
 
