@@ -174,6 +174,18 @@ async function iniciarCalendario() {
         detalle.replaceChildren(crear('h3', 'text-3xl text-white italic mb-6 first-letter:uppercase', nombre));
         const luna = faseLunar(a, m - 1, d);
         detalle.append(crear('p', 'text-slate-400 text-sm mb-6', `${luna.icono} ${luna.nombre} · ${luna.luz}% iluminada`));
+        if (!porDia[fecha]) {
+            const bloque = crear('div', 'border-t border-white/10 py-5');
+            bloque.append(
+                crear('p', 'text-white', 'No hay eventos programados para este día.'),
+                crear('p', 'text-slate-400 text-sm mt-1', 'Escribinos y vemos si podemos coordinar una salida para esa fecha.')
+            );
+            const enlace = enlaceWhatsapp(`Hola, vi que no hay eventos programados el ${nombre}/${a}. ¿Podemos coordinar una salida para esa fecha?`, 'Consultar disponibilidad');
+            enlace.classList.add('mt-4');
+            bloque.append(enlace);
+            detalle.append(bloque);
+            return;
+        }
         porDia[fecha].forEach(salida => {
             const bloque = crear('div', 'border-t border-white/10 py-5');
             bloque.append(
@@ -201,7 +213,7 @@ async function iniciarCalendario() {
         anterior.disabled = mesVisible <= primerMes;
         siguiente.disabled = mesVisible >= ultimoMes;
         grilla.replaceChildren();
-        detalle.replaceChildren(crear('p', 'text-slate-500 italic', 'Elegí una fecha marcada para ver el detalle.'));
+        detalle.replaceChildren(crear('p', 'text-slate-500 italic', 'Elegí una fecha para ver el detalle. Si no hay evento programado ese día, consultanos y coordinamos.'));
 
         // La semana empieza en lunes.
         const huecos = (new Date(anio, mes, 1).getDay() + 6) % 7;
@@ -215,17 +227,17 @@ async function iniciarCalendario() {
             const icono = crear('span', 'text-xs leading-none mt-1', luna.icono);
             icono.title = luna.nombre;
             icono.setAttribute('aria-hidden', 'true');
-            if (!salidas) {
-                const celda = crear('span', 'aspect-square flex flex-col items-center justify-center text-sm text-slate-600', String(dia));
+            if (!salidas && fecha < hoy) {
+                const celda = crear('span', 'aspect-square flex flex-col items-center justify-center text-sm text-slate-700', String(dia));
                 celda.append(icono);
                 grilla.append(celda);
                 continue;
             }
-            const estado = ['disponible', 'reservado', 'suspendido'].find(e => salidas.some(s => s.estado === e));
-            const boton = crear('button', `dia dia-${estado} aspect-square flex flex-col items-center justify-center text-sm`, String(dia));
+            const estado = salidas ? ['disponible', 'reservado', 'suspendido'].find(e => salidas.some(s => s.estado === e)) : 'libre';
+            const boton = crear('button', `dia dia-${estado} aspect-square flex flex-col items-center justify-center text-sm${salidas ? '' : ' text-slate-400'}`, String(dia));
             boton.append(icono);
             boton.type = 'button';
-            boton.setAttribute('aria-label', `${dia} de ${MESES[mes]}: ${ESTADOS[estado]}, ${luna.nombre}`);
+            boton.setAttribute('aria-label', `${dia} de ${MESES[mes]}: ${salidas ? ESTADOS[estado] : 'sin evento programado, consultanos'}, ${luna.nombre}`);
             boton.setAttribute('aria-pressed', 'false');
             boton.addEventListener('click', () => mostrarDia(fecha, boton));
             grilla.append(boton);
